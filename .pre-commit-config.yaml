@@ -3,8 +3,8 @@ repos:
     rev: v4.6.0
     hooks:
       - id: check-added-large-files
-        args: ["--maxkb=100000"]   # bloque les fichiers > 100 Mo
-      - id: detect-private-key     # bloque les clés privées (SSH, RSA, PGP...)
+        args: ["--maxkb=100000"]
+      - id: detect-private-key
       - id: check-yaml
       - id: end-of-file-fixer
       - id: trailing-whitespace
