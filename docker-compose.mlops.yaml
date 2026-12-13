@@ -1,0 +1,42 @@
+# Complète docker-compose.yaml (sans le modifier) :
+# docker compose -f docker-compose.yaml -f docker-compose.mlops.yaml up -d --build
+services:
+  backend:
+    environment:
+      - MODEL_PATH=/app/models/best.onnx
+    volumes:
+      - ./logs:/app/data/logs
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.1
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow-v3.db
+      --artifacts-destination /mlflow/artifacts --serve-artifacts
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+
+  # Registry Docker local : docker compose ... --profile registry up -d registry
+  registry:
+    image: registry:2
+    profiles: ["registry"]
+    ports:
+      - "5001:5000"

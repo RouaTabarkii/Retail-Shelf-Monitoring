@@ -1,0 +1,20 @@
+# Déploiement staging/prod à partir des images du registry (voir deploy/deploy.sh)
+services:
+  backend:
+    image: ${REGISTRY}/backend:${TAG}
+    restart: unless-stopped
+    environment:
+      - MODEL_PATH=/app/models/best.onnx
+      - APP_VERSION=${TAG}
+    ports:
+      - "${BACKEND_PORT}:8000"
+    volumes:
+      - ${MODELS_DIR}:/app/models:ro
+      - ${LOGS_DIR}:/app/data/logs
+  frontend:
+    image: ${REGISTRY}/frontend:${TAG}
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT}:80"
+    depends_on:
+      - backend

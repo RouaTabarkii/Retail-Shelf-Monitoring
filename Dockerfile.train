@@ -1,0 +1,13 @@
+# Environnement d'entraînement. GPU : retirer l'index CPU et lancer avec --gpus all
+FROM python:3.13-slim
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 git \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
+COPY requirements-mlops.txt .
+RUN pip install --no-cache-dir -r requirements-mlops.txt && dvc config --global core.analytics false
+COPY params.yaml dvc.yaml ./
+COPY src ./src
+COPY mlflow/model_promotion.py ./mlflow/model_promotion.py
+RUN dvc init --no-scm
+CMD ["sh", "-c", "dvc repro && python -m src.pipeline.register"]

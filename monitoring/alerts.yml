@@ -1,0 +1,19 @@
+groups:
+  - name: shelf
+    rules:
+      - alert: ApiDown
+        expr: up{job="shelf-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+      - alert: HighErrorRate
+        expr: sum(rate(shelf_requests_total{status=~"5.."}[5m])) / sum(rate(shelf_requests_total[5m])) > 0.05
+        for: 5m
+        labels: {severity: critical}
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, sum(rate(shelf_latency_seconds_bucket[5m])) by (le)) > 2
+        for: 5m
+        labels: {severity: warning}
+      - alert: DataDrift
+        expr: shelf_drift_detected == 1
+        for: 1m
+        labels: {severity: warning}

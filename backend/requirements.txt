@@ -1,0 +1,10 @@
+# Dépendances d'inférence (mêmes versions que ../requirements.txt) + monitoring
+fastapi==0.162.4
+uvicorn==0.54.0
+python-multipart==0.0.33
+ultralytics==8.4.213
+opencv-python-headless==5.0.0.93
+numpy==2.5.4
+scikit-learn==1.9.1
+onnxruntime==1.32.0
+prometheus-client>=0.21,<1

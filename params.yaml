@@ -1,0 +1,21 @@
+data:
+  # "synthetic" : mini-jeu généré (test du pipeline de bout en bout, SANS valeur métier)
+  # sinon : chemin d'un dataset YOLO contenant images/{train,val} et labels/{train,val}
+  source: synthetic
+  max_train: 200     # 0 = tout
+  max_val: 50        # 0 = tout
+  seed: 42
+train:
+  # Entraînement réel (baseline Kaggle) : epochs 50, imgsz 640, batch 16
+  model: yolo26n.pt
+  epochs: 2
+  imgsz: 320
+  batch: 8
+  device: cpu
+  freeze: 0
+evaluate:
+  conf: 0.001
+cross_validation:
+  folds: 3
+gates:
+  min_map50: 0.85    # seuil pour qu'un modèle soit déployable

@@ -1,0 +1,9 @@
+**/__pycache__
+.git
+.dvc
+runs
+mlartifacts
+mlflow/mlartifacts
+predictions
+frontend
+*.db

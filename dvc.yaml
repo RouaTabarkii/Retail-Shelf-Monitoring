@@ -1,0 +1,31 @@
+stages:
+  prepare:
+    cmd: python -m src.pipeline.prepare
+    deps:
+      - src/pipeline/prepare.py
+      - src/pipeline/common.py
+    params:
+      - data
+    outs:
+      - data/processed
+  train:
+    cmd: python -m src.pipeline.train
+    deps:
+      - src/pipeline/train.py
+      - data/processed
+    params:
+      - train
+    outs:
+      - models/candidate
+  evaluate:
+    cmd: python -m src.pipeline.evaluate
+    deps:
+      - src/pipeline/evaluate.py
+      - data/processed
+      - models/candidate
+    params:
+      - evaluate
+      - train.imgsz
+    metrics:
+      - metrics/eval.json:
+          cache: false

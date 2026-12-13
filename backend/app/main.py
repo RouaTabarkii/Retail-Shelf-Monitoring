@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sklearn.cluster import DBSCAN
 from ultralytics import YOLO
 
-MODEL_PATH = "C:/Users/LENOVO/Retail-Shelf-Monitoring/runs/baseline/weights/best.pt"
+MODEL_PATH = "C:/Users/LENOVO/Retail-Shelf-Monitoring/runs/baseline/weights/best.onnx"
 PERSON_MODEL_PATH = "yolo11n.pt"
 
 SEUIL = 100

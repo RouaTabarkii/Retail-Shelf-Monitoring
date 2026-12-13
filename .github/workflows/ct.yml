@@ -1,0 +1,34 @@
+name: CT
+on:
+  schedule:
+    - cron: "0 2 * * 1"          # drift / nouvelles données, chaque lundi
+  workflow_dispatch:
+    inputs:
+      force: {type: boolean, default: false, description: Forcer le réentraînement}
+  repository_dispatch:
+    types: [new-data, drift-detected]
+
+jobs:
+  retrain:
+    runs-on: self-hosted          # accès aux logs, à MLflow et aux données
+    steps:
+      - uses: actions/checkout@v4
+        with: {clean: false}
+      - name: Environnement
+        run: |
+          python -m venv .venv-mlops
+          .venv-mlops/bin/pip install -r requirements-mlops.txt
+      - name: Flow Prefect
+        run: .venv-mlops/bin/python flows/pipeline_flow.py $FORCE
+        env:
+          FORCE: ${{ (inputs.force || github.event_name == 'repository_dispatch') && '--force' || '' }}
+          MLFLOW_TRACKING_URI: ${{ vars.MLFLOW_TRACKING_URI || 'http://localhost:5000' }}
+          LOG_DIR: ${{ vars.LOG_DIR || 'logs/prod' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapport-ct
+          path: |
+            metrics/
+            logs/**/drift_report.html
+          if-no-files-found: ignore

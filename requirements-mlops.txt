@@ -1,0 +1,17 @@
+# Environnement ENTRAÎNEMENT / ORCHESTRATION (venv séparé : .venv-mlops)
+# Prefect n'est pas compatible avec la version de FastAPI de requirements.txt,
+# ne pas installer les deux fichiers dans le même environnement.
+fastapi==0.139.*
+ultralytics==8.4.213
+opencv-python-headless==5.0.0.93
+numpy==2.5.4
+scikit-learn==1.9.1
+onnxruntime==1.32.0
+onnx>=1.17
+onnxslim>=0.1.50
+pyyaml>=6
+pandas>=2.2
+mlflow==3.18.1
+dvc[s3]>=3.60,<4
+prefect>=3.4,<4
+evidently>=0.7,<0.8
