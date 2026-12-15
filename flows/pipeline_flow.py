@@ -8,8 +8,6 @@ from prefect import flow, get_run_logger, task
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.pipeline.common import load_params
-
 
 def run(*cmd: str) -> int:
     return subprocess.run(cmd, cwd=ROOT).returncode
@@ -17,7 +15,8 @@ def run(*cmd: str) -> int:
 
 @task(retries=2, retry_delay_seconds=30)
 def ingest(min_new: int = 50) -> bool:
-    """Ajoute les images annotées de data/incoming au dataset (si source != synthetic)."""
+    from src.pipeline.common import load_params
+
     cfg = load_params()["data"]
     incoming = ROOT / "data" / "incoming"
     pairs = [
