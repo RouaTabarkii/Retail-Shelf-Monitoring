@@ -1,10 +1,3 @@
-"""Orchestration Prefect : ingestion -> drift -> pipeline DVC -> registry.
-
-python flows/pipeline_flow.py            # exécution unique
-python flows/pipeline_flow.py --force    # réentraîne même sans nouveauté
-python flows/pipeline_flow.py --serve    # planification (chaque lundi 02:00)
-"""
-
 import shutil
 import subprocess
 import sys
@@ -15,7 +8,7 @@ from prefect import flow, get_run_logger, task
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.pipeline.common import load_params  # noqa: E402
+from src.pipeline.common import load_params
 
 
 def run(*cmd: str) -> int:
@@ -71,12 +64,12 @@ def training_flow(force: bool = False):
     if not (force or new_data or drift):
         get_run_logger().info("Rien à faire : ni nouvelles données ni drift")
         return None
-    reproduce(force=True)  # les données sources ne sont pas des deps DVC
+    reproduce(force=True)
     return register_model()
 
 
 if __name__ == "__main__":
     if "--serve" in sys.argv:
-        training_flow.serve(name="weekly-retraining", cron="0 2 * * 1")
+        training_flow.serve(name="weekly-retraining", cron="0 2 * * *")
     else:
         training_flow(force="--force" in sys.argv)

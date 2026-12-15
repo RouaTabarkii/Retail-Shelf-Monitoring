@@ -63,7 +63,7 @@ jobs:
   prod:
     needs: [build, staging]
     runs-on: self-hosted
-    environment: prod   # ajouter "Required reviewers" dans GitHub pour valider à la main
+    environment: prod
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.event.workflow_run.head_sha }}", clean: false}

@@ -1,7 +1,7 @@
 name: CT
 on:
   schedule:
-    - cron: "0 2 * * 1"          # drift / nouvelles données, chaque lundi
+    - cron: "0 2 * * *"
   workflow_dispatch:
     inputs:
       force: {type: boolean, default: false, description: Forcer le réentraînement}
@@ -10,7 +10,7 @@ on:
 
 jobs:
   retrain:
-    runs-on: self-hosted          # accès aux logs, à MLflow et aux données
+    runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
         with: {clean: false}

@@ -4,7 +4,6 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
-# App.jsx appelle http://127.0.0.1:8000 : dans l'image on passe par le proxy nginx (/predict)
 RUN sed -i 's#http://127.0.0.1:8000/predict#/predict#g' dist/assets/*.js
 
 FROM nginx:1.27-alpine

@@ -9,7 +9,7 @@ from model_promotion import promote_if_better
 
 
 mlflow.set_tracking_uri("http://localhost:5000")
-experiment = mlflow.set_experiment("Retail-shelf-Monitoring")
+experiment = mlflow.set_experiment("Retail-Shelf-Monitoring")
 
 client = MlflowClient()
 
